@@ -73,9 +73,24 @@ Use these rules:
 - Starting from Windows Terminal is fine: enter the WSL distribution first,
   then run `herdr` from a WSL shell. Do not launch `herdr.exe` and expect it to
   adopt WSL agents.
-- Keep the herdr socket and agent state in the WSL home filesystem. Do not put
-  the active repository on `/mnt/c/...` when avoidable; Windows-mounted paths
-  have weaker permissions, slower metadata operations and different casing.
+- Keep the herdr socket and agent state in the WSL home filesystem.
+- Windows-hosted repositories are supported through `/mnt/<drive>/...` (for
+  example, `C:\Users\you\src\app` is `/mnt/c/Users/you/src/app`). This is a
+  normal way to work when the canonical checkout must stay on Windows, but use
+  it deliberately:
+  - prefer it for editing and light test runs; heavy Rust/Node/Python builds
+    and large test suites are noticeably slower on the Windows mount;
+  - for heavy work, use a WSL-local clone or worktree and keep the Windows copy
+    as the canonical checkout or sync through Git; do not edit the same
+    worktree from both sides at once;
+  - watch mode may need polling because inotify behaviour on the Windows mount
+    is not equivalent to a Linux filesystem;
+  - keep Unix sockets, build caches and temporary artifacts in the WSL home,
+    never under `/mnt/c`;
+  - if executable-bit churn appears, set `core.fileMode=false` in the WSL
+    checkout and use `.gitattributes` for line-ending policy;
+  - case sensitivity and symlink behaviour differ; keep filenames unambiguous
+    and avoid build steps that require Linux symlink or permission semantics.
 - If WSL systemd is disabled, do not assume `systemctl --user` is available.
   Start herdr per shell or through an explicit WSL startup command.
 - Ensure `astromp`/`omp`, `git`, and `herdr` resolve inside WSL. Verify with

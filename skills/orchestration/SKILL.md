@@ -236,15 +236,25 @@ live.
 
 WSL is supported, but the process boundary matters.
 
-- Run herdr, Astro Harness, the worker agents, and the repositories **inside the
-  same WSL distribution**. A Windows-side herdr server must not be expected to
-  manage WSL PTYs or a WSL Unix socket.
+- Run herdr, Astro Harness and the worker agents in the **same WSL
+  distribution**. A Windows-side herdr server must not be expected to manage
+  WSL PTYs or a WSL Unix socket.
 - Starting from Windows Terminal is fine; enter the WSL shell first, then run
   `herdr`. Do not launch `herdr.exe` and expect it to adopt agents from WSL.
 - Verify `command -v herdr astromp omp git` inside the distribution.
-- Keep active repositories and herdr state in the WSL filesystem when possible.
-  Windows-mounted paths (`/mnt/c/...`) have different permission, case and
-  metadata behaviour and are slower under heavy build/test workloads.
+- A repository may stay on the Windows filesystem and be reached at
+  `/mnt/<drive>/...` (for example, `/mnt/c/Users/you/src/app`). That is
+  supported: resolve a Windows path with `wslpath -u 'C:\...'` and use the
+  resulting POSIX path as the workspace `cwd`.
+- Windows-mounted paths have different permission, case, symlink and metadata
+  behaviour, and are slower for many small files. Use them for editing and
+  light test runs; use a WSL-local clone or worktree for heavy builds and large
+  suites. Keep one canonical checkout and do not edit the same worktree from
+  Windows and WSL concurrently.
+- Keep Unix sockets, build caches and temporary artifacts in the WSL home, not
+  under `/mnt/c`. If executable-bit churn appears, use
+  `core.fileMode=false` and `.gitattributes`; do not make the build depend on
+  Linux permission or symlink semantics that the Windows mount does not preserve.
 - If WSL systemd is disabled, do not assume `systemctl --user`. Start herdr from
   the WSL shell or a documented startup command.
 - Use POSIX paths in prompts and state. Use `wslpath` when exchanging a path with
