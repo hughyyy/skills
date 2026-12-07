@@ -36,6 +36,8 @@ not describe one PC's paths, credentials, session IDs, hardware or owner roster.
   as one. Do not present a local convention as a platform requirement.
 - **Preserve the separation of concerns:**
   - `orchestration`: planning, dispatch, monitoring and verification.
+  - `hardening`: clone/assess/harden third-party software for local-first use;
+    assessment is read-only unless hardening is explicitly requested.
   - `overwatch`: portfolio supervision with durable history.
   - `overwatch-lite`: the same supervision without automatic documentation cost.
   - `self-documentation`: the explicitly invoked post-turn record.

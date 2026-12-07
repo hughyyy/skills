@@ -13,6 +13,7 @@ They work on Linux, macOS, and Windows through WSL, and assume only that
 | Skill | Use it for | Token profile |
 |---|---|---|
 | [`orchestration`](skills/orchestration/SKILL.md) | Plan work, split it into slices, dispatch herdr workers, monitor, verify, and close. | Full orchestration contract. |
+| [`hardening`](skills/hardening/SKILL.md) | Clone and assess, or assess and apply local-first hardening: no tracking/telemetry, no automatic updates, offline-friendly builds, pinned dependencies. | Assessment-only by default; implementation only on request. |
 | [`overwatch`](skills/overwatch/SKILL.md) | Portfolio and multi-session supervision: orient, keep streams moving, verify, and maintain durable project history. | Full; keeps the post-turn hook and invokes self-documentation after material work. |
 | [`overwatch-lite`](skills/overwatch-lite/SKILL.md) | The same supervision posture without the post-turn documentation routine. | Lean; no automatic post-turn history pass. |
 | [`self-documentation`](skills/self-documentation/SKILL.md) | The on-demand post-turn routine: capture a durable record, update state/handoff, and preserve decisions. | On demand only. |
@@ -34,6 +35,11 @@ reliable long-lived record. Both can call `self-documentation` explicitly.
     │       ├── model-routing.md
     │       ├── prompt-authoring.md
     │       └── verification.md
+    ├── hardening/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── assessment-checklist.md
+    │       └── report-template.md
     ├── overwatch/
     │   └── SKILL.md
     ├── overwatch-lite/
